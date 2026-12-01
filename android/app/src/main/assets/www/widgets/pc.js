@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-import { $, API, D, PANEL_HEADERS, LOCALE, Q_STYLE, api, bridge, cfg, color, cssVar, rulesPaused, toggleRulesPause, fillIcon, fmtDur, fmtHM, fmtMem, gotoPageRef, gpuMem, gpusOf, h, haptic, openSheet, paceInfo, pad, quotaProviders, r1, shortGpu, store, tick, toast } from '../main.js';
-=======
 import { $, API, D, PANEL_HEADERS, LOCALE, Q_STYLE, api, bridge, cfg, color, cssVar, rulesPaused, toggleRulesPause, fillIcon, fmtDur, fmtHM, fmtMem, gotoPageRef, gpuMem, gpusOf, h, haptic, openSheet, paceInfo, pad, pairedPcs, quotaProviders, r1, shortGpu, store, switchPc, tick, toast, transport } from '../main.js';
->>>>>>> origin/main
 import { W } from '../registry.js';
 import { canKillAnywhere, dialEl, every } from './helpers.js';
 
@@ -380,8 +376,6 @@ W.battery = {
   },
 };
 
-<<<<<<< HEAD
-=======
 // The computers this phone is paired with, one tap to switch (as in the page overview). A USB cable always wins, so
 // the buttons wait while one is plugged in.
 W.pcswitch = {
@@ -414,7 +408,6 @@ W.pcswitch = {
   },
 };
 
->>>>>>> origin/main
 W.topprocs = {
   needs: ['procs', 'state'],
   create(box, { o }) {

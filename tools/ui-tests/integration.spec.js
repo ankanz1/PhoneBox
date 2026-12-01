@@ -265,8 +265,6 @@ test('multi option preserves saved unlisted quota provider IDs when toggling cho
   expect(saved).toContain('codex');
   expect(saved).toContain('alibaba');
 });
-<<<<<<< HEAD
-=======
 
 // PRIVACY.md: the phone sends the weather location to Open-Meteo only while a page has a widget that uses the weather.
 test('the weather is fetched only while a widget needs it', async ({ page }) => {
@@ -336,4 +334,3 @@ test('the Computers widget lists paired computers and switches between them', as
   expect(errors).toEqual([]);
   await ctx.close();
 });
->>>>>>> origin/main

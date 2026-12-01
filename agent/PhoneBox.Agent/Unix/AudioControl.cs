@@ -9,20 +9,6 @@ namespace PhoneBox.Agent;
 /// </summary>
 public sealed partial class AudioControl
 {
-<<<<<<< HEAD
-    private readonly Lock _lock = new();
-    private AudioSnapshot? _cached;
-    private long _at;
-
-    public AudioSnapshot? Snapshot()
-    {
-        lock (_lock)
-        {
-            if (Environment.TickCount64 - _at < 900) return _cached;
-            _at = Environment.TickCount64;
-            return _cached = Read();
-        }
-=======
     private const int MaxAgeMs = 900;
     private readonly Lock _lock = new();
     private readonly Func<AudioSnapshot?> _read;
@@ -74,16 +60,11 @@ public sealed partial class AudioControl
     {
         lock (_lock)
             if (_gen == gen && ticket > _written) { _written = ticket; _cached = s; _at = Environment.TickCount64; }
->>>>>>> origin/main
     }
 
     public bool SetVolume(int level)
     {
-<<<<<<< HEAD
-        if (OperatingSystem.IsMacOS() && Snapshot() is not { CanControl: true }) return false;
-=======
         if (OperatingSystem.IsMacOS() && Current() is not { CanControl: true }) return false;
->>>>>>> origin/main
         level = Math.Clamp(level, 0, 100);
         var ok = OperatingSystem.IsMacOS()
             ? Sh.Run("osascript", "-e", $"set volume output volume {level} without output muted") is not null
@@ -95,19 +76,11 @@ public sealed partial class AudioControl
         return ok;
     }
 
-<<<<<<< HEAD
-    public bool Step(int delta) => Snapshot() is { } s && SetVolume(s.Volume + delta);
-
-    public bool ToggleMute()
-    {
-        if (OperatingSystem.IsMacOS() && Snapshot() is not { CanControl: true }) return false;
-=======
     public bool Step(int delta) => Current() is { } s && SetVolume(s.Volume + delta);
 
     public bool ToggleMute()
     {
         if (OperatingSystem.IsMacOS() && Current() is not { CanControl: true }) return false;
->>>>>>> origin/main
         var ok = OperatingSystem.IsMacOS()
             ? Sh.Run("osascript", "-e", "set volume output muted (not (output muted of (get volume settings)))") is not null
             : Sh.Which("wpctl") is not null
@@ -117,11 +90,7 @@ public sealed partial class AudioControl
         return ok;
     }
 
-<<<<<<< HEAD
-    private void Invalidate() { lock (_lock) _at = 0; }
-=======
     private void Invalidate() { lock (_lock) { _at = 0; _gen++; } }
->>>>>>> origin/main
 
     private static AudioSnapshot? Read()
     {

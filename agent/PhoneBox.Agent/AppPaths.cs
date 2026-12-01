@@ -53,12 +53,6 @@ public static class AppPaths
         Directory.CreateDirectory(ConfigDir);
         var name = OperatingSystem.IsMacOS() ? "config.default.macos.json" : OperatingSystem.IsLinux() ? "config.default.linux.json" : "config.default.json";
         using var src = Assembly.GetExecutingAssembly().GetManifestResourceStream(name)!;
-<<<<<<< HEAD
-        using var dst = File.Create(ConfigPath);
-        src.CopyTo(dst);
-    }
-
-=======
         using var dst = CreatePrivate(ConfigPath);
         src.CopyTo(dst);
     }
@@ -115,7 +109,6 @@ public static class AppPaths
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
     }
 
->>>>>>> origin/main
     public static Stream? Resource(string name) => Assembly.GetExecutingAssembly().GetManifestResourceStream(name);
 
     /// <summary>Neutral working directory for child processes, so they never lock the install folder.</summary>
